@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy Math</title>
+  <style>
+    :root {
+      --ungu: #7c3aed;
+      --ungu-gelap: #5b21b6;
+      --pink: #ec4899;
+      --kuning: #facc15;
+      --putih: #ffffff;
+      --teks: #1e293b;
+      --abu: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--teks);
+      min-height: 100vh;
+      background-color: #6d28d9;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.14) 0 90px, transparent 91px),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.35) 0 130px, transparent 131px),
+        radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.22) 0 160px, transparent 161px),
+        linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #c026d3 100%);
+      padding-bottom: 84px;
+    }
+
+    body.mode-video {
+      background-color: #7f1d1d;
+      background-image:
+        radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.16) 0 85px, transparent 86px),
+        radial-gradient(circle at 38% 92%, rgba(255, 255, 255, 0.16) 0 95px, transparent 96px),
+        radial-gradient(circle at 68% 90%, rgba(255, 255, 255, 0.16) 0 85px, transparent 86px),
+        radial-gradient(circle at 92% 88%, rgba(255, 255, 255, 0.16) 0 90px, transparent 91px),
+        linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HALAMAN 1: FORM IDENTITAS ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .brand-pill {
+      background: #ffffff;
+      color: #1e3a8a;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .brand-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ec4899;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .welcome-title {
+      margin: 0;
+      color: #facc15;
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .welcome-sub {
+      margin: 6px 0 20px;
+      color: #ffffff;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .card-form {
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .badge-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .b-biru { background: #3b82f6; }
+    .b-hijau { background: #10b981; }
+    .b-ungu { background: #8b5cf6; }
+    .b-oranye { background: #f97316; }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--ungu);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .gender-btn {
+      padding: 13px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #334155;
+      transition: 0.15s;
+    }
+
+    .gender-btn.active {
+      border-color: var(--ungu);
+      background: #f3e8ff;
+      color: var(--ungu-gelap);
+    }
+
+    .btn-mulai {
+      display: block;
+      margin: 22px auto 0;
+      padding: 13px 34px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+      transition: transform 0.15s;
+    }
+
+    .btn-mulai:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ================= HALAMAN 2: DASHBOARD MATERI ================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .dash-header {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .dash-logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #1e3a8a;
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .dash-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: #facc15;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .dash-user {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-cp {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-ganti-data {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .section-heading {
+      text-align: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 8px 0 18px;
+    }
+
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .materi-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 18px 22px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .materi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .plus-corner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ec4899;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .materi-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .materi-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    /* ================= HALAMAN 3: PILIH VIDEO / LAGU ================= */
+    .catalog-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-kembali {
+      background: #ffffff;
+      color: #1e293b;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .catalog-title {
+      margin: 0 0 20px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .media-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .thumb-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pill-tonton {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .pill-durasi {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .media-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .badge-belajar {
+      align-self: flex-start;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .media-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    /* ================= MODAL / PANEL KONTEN ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .btn-tutup {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .yt-frame-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+      margin-bottom: 12px;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-link-external {
+      display: inline-block;
+      margin-top: 6px;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .yt-link-external:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= WIDGET AUDIO POJOK KANAN BAWAH ================= */
+    .audio-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      z-index: 800;
+    }
+
+    .btn-audio-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #ec4899;
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-slider {
+      width: 72px;
+      accent-color: #ec4899;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .materi-grid,
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+      .gender-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. HALAMAN FORM IDENTITAS ================= -->
+  <section id="view-login" class="login-wrapper">
+    <div class="brand-pill">
+      <span class="brand-plus">+</span>
+      <span>STUDY BUDDY MATH</span>
+      <span class="brand-avatar">☺</span>
+    </div>
+
+    <h1 class="welcome-title">SELAMAT DATANG!</h1>
+    <p class="welcome-sub">Isi data dirimu untuk mulai belajar! 🎉</p>
+
+    <form id="form-identitas" class="card-form">
+      <div class="field-group">
+        <label class="field-label" for="input-nama">
+          <span class="badge-icon b-biru">👤</span>
+          <span>Nama Lengkap</span>
+        </label>
+        <input id="input-nama" class="input-control" type="text" placeholder="Masukkan nama lengkapmu..." required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="select-fase">
+          <span class="badge-icon b-hijau">📖</span>
+          <span>Fase</span>
+        </label>
+        <select id="select-fase" class="select-control" required>
+          <option value="">Pilih Fase...</option>
+          <option value="Fase A (Kelas 1–2)">Fase A (Kelas 1–2)</option>
+          <option value="Fase B (Kelas 3–4)">Fase B (Kelas 3–4)</option>
+          <option value="Fase C (Kelas 5–6)">Fase C (Kelas 5–6)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-sekolah">
+          <span class="badge-icon b-ungu">🏫</span>
+          <span>Nama Sekolah</span>
+        </label>
+        <input id="input-sekolah" class="input-control" type="text" placeholder="Masukkan nama sekolahmu..." required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="badge-icon b-oranye">⚧</span>
+          <span>Jenis Kelamin</span>
+        </label>
+        <div class="gender-grid">
+          <button type="button" class="gender-btn" data-gender="Laki-laki">👦 Laki-laki</button>
+          <button type="button" class="gender-btn" data-gender="Perempuan">👧 Perempuan</button>
+        </div>
+        <input type="hidden" id="input-gender" required />
+      </div>
+
+      <button type="submit" class="btn-mulai">Mulai Belajar →</button>
+    </form>
+  </section>
+
+  <!-- ================= 2. HALAMAN MENU UTAMA ================= -->
+  <section id="view-dashboard" class="container hidden">
+    <header class="dash-header">
+      <div class="dash-logo">MATH</div>
+      <h1 class="dash-title">STUDY BUDDY MATH</h1>
+      <p id="user-summary" class="dash-user"></p>
+    </header>
+
+    <div class="top-actions">
+      <button type="button" class="btn-cp" onclick="bukaCP()">📘 Capaian &amp; Tujuan Pembelajaran</button>
+      <button type="button" class="btn-ganti-data" onclick="kembaliKeForm()">✎ Ubah Data Diri</button>
+    </div>
+
+    <h2 class="section-heading">Materi Pembelajaran</h2>
+
+    <div class="materi-grid">
+      <div class="materi-card" onclick="bukaMateri('Jam')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#ef4444;">🕒</div>
+        <div class="materi-name">Jam</div>
+      </div>
+
+      <div class="materi-card" onclick="bukaMateri('Kalender')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#e11d48;">📅</div>
+        <div class="materi-name">Kalender</div>
+      </div>
+
+      <div class="materi-card" onclick="bukaMateri('Lama Waktu')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#2563eb;">⏱️</div>
+        <div class="materi-name">Lama Waktu</div>
+      </div>
+
+      <div class="materi-card" onclick="bukaKatalog('Lagu')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#ea580c;">🎵</div>
+        <div class="materi-name">Lagu</div>
+      </div>
+
+      <div class="materi-card" onclick="bukaKatalog('Video')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#3b82f6;">▶</div>
+        <div class="materi-name">Video</div>
+      </div>
+
+      <div class="materi-card" onclick="bukaMateri('Lembar Kerja')">
+        <span class="plus-corner">+</span>
+        <div class="materi-icon" style="color:#eab308;">📚</div>
+        <div class="materi-name">Lembar Kerja</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. HALAMAN KATALOG VIDEO & LAGU ================= -->
+  <section id="view-catalog" class="container hidden">
+    <div class="catalog-topbar">
+      <button type="button" class="btn-kembali" onclick="kembaliKeDashboard()">← Kembali ke Menu</button>
+    </div>
+
+    <h1 id="catalog-heading" class="catalog-title">PILIH VIDEO, TONTON &amp; BELAJAR!</h1>
+
+    <div id="media-grid" class="media-grid"></div>
+  </section>
+
+  <!-- ================= MODAL PLAYER YOUTUBE & MATERI ================= -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" onclick="tutupModalBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Judul</h3>
+        <button type="button" class="btn-tutup" onclick="tutupModal()">✕ Tutup</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= WIDGET AUDIO POJOK KANAN BAWAH ================= -->
+  <div class="audio-widget" title="Musik Latar">
+    <button type="button" id="btn-audio-toggle" class="btn-audio-play" onclick="toggleAudio()">▶</button>
+    <span>🎵</span>
+    <input type="range" id="audio-volume" class="audio-slider" min="0" max="1" step="0.05" value="0.4" onchange="ubahVolume(this.value)" />
+  </div>
+
+  <script>
+    // Ganti ID video YouTube di bawah ini sesuai video pilihan kamu/temanmu
+    const DAFTAR_MEDIA = {
+      Video: [
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "06:04",
+          judul: "Belajar Mengenal Jam"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "14:52",
+          judul: "Cara Membaca Jam"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "07:02",
+          judul: "Membaca Jam Tangan"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "15:43",
+          judul: "Mengenal Jam dan Belajar Konsep Pagi - Malam, serta Hari, Bulan & Tahun"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "13:23",
+          judul: "Cerita Mengenal Waktu Part 1"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "10:22",
+          judul: "Cerita Mengenal Waktu Part 2"
+        }
+      ],
+      Lagu: [
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "02:45",
+          judul: "Lagu Anak Belajar Membaca Jam"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "03:10",
+          judul: "Lagu Nama-Nama Hari & Bulan"
+        },
+        {
+          id: "dQw4w9WgXcQ",
+          durasi: "02:58",
+          judul: "Lagu Mengenal Pagi, Siang, Sore, Malam"
+        }
+      ]
+    };
+
+    const viewLogin = document.getElementById("view-login");
+    const viewDashboard = document.getElementById("view-dashboard");
+    const viewCatalog = document.getElementById("view-catalog");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    // Pilihan Jenis Kelamin
+    const genderButtons = document.querySelectorAll(".gender-btn");
+    const inputGender = document.getElementById("input-gender");
+
+    genderButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        genderButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        inputGender.value = btn.dataset.gender;
+      });
+    });
+
+    // Submit Form Identitas
+    document.getElementById("form-identitas").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("input-nama").value.trim();
+      const fase = document.getElementById("select-fase").value;
+      const sekolah = document.getElementById("input-sekolah").value.trim();
+      const gender = inputGender.value;
+
+      if (!gender) {
+        alert("Silakan pilih Jenis Kelamin terlebih dahulu.");
+        return;
+      }
+
+      document.getElementById("user-summary").textContent =
+        `${nama} • ${fase} • ${sekolah} (${gender})`;
+
+      viewLogin.classList.add("hidden");
+      viewDashboard.classList.remove("hidden");
+    });
+
+    function kembaliKeForm() {
+      document.body.classList.remove("mode-video");
+      viewDashboard.classList.add("hidden");
+      viewCatalog.classList.add("hidden");
+      viewLogin.classList.remove("hidden");
+    }
+
+    function kembaliKeDashboard() {
+      document.body.classList.remove("mode-video");
+      viewCatalog.classList.add("hidden");
+      viewDashboard.classList.remove("hidden");
+    }
+
+    function bukaKatalog(kategori) {
+      viewDashboard.classList.add("hidden");
+      viewCatalog.classList.remove("hidden");
+
+      if (kategori === "Video") {
+        document.body.classList.add("mode-video");
+        document.getElementById("catalog-heading").textContent = "PILIH VIDEO, TONTON & BELAJAR!";
+      } else {
+        document.body.classList.remove("mode-video");
+        document.getElementById("catalog-heading").textContent = "PILIH LAGU, NYANYIKAN & BELAJAR!";
+      }
+
+      const items = DAFTAR_MEDIA[kategori] || [];
+      const grid = document.getElementById("media-grid");
+      grid.innerHTML = "";
+
+      items.forEach((item) => {
+        const thumbUrl = `https://img.youtube.com/vi/${item.id}/hqdefault.jpg`;
+        const card = document.createElement("div");
+        card.className = "media-card";
+        card.onclick = () => putarYouTube(item.judul, item.id);
+
+        card.innerHTML = `
+          <div class="thumb-box">
+            <img src="${thumbUrl}" alt="${item.judul}" />
+            <span class="pill-tonton">▶ Tonton</span>
+            <span class="pill-durasi">${item.durasi}</span>
+          </div>
+          <div class="media-body">
+            <span class="badge-belajar">📖 Belajar</span>
+            <h3 class="media-title">${item.judul}</h3>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function putarYouTube(judul, videoId) {
+      modalTitle.textContent = judul;
+      modalBody.innerHTML = `
+        <div class="yt-frame-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+            title="${judul}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="yt-link-external" href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer">
+          Buka video langsung di YouTube ↗
+        </a>
+      `;
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    function bukaCP() {
+      modalTitle.textContent = "Capaian & Tujuan Pembelajaran";
+      modalBody.innerHTML = `
+        <p><strong>Capaian Pembelajaran (Pengukuran):</strong> Peserta didik dapat membandingkan durasi waktu dan membaca jam analog maupun digital serta kalender.</p>
+        <p><strong>Tujuan Pembelajaran:</strong></p>
+        <ul>
+          <li>Membaca tanda waktu (jam dan menit) pada jam analog dan digital.</li>
+          <li>Membaca tanggal, hari, minggu, dan bulan pada kalender.</li>
+          <li>Menghitung lama waktu suatu kegiatan berlangsung.</li>
+        </ul>
+      `;
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    function bukaMateri(namaMateri) {
+      modalTitle.textContent = "Materi: " + namaMateri;
+      modalBody.innerHTML = `
+        <p>Silakan lengkapi isi interaktif, contoh soal, dan latihan untuk topik <strong>${namaMateri}</strong> di bagian ini.</p>
+      `;
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    function tutupModal() {
+      modalBody.innerHTML = "";
+      modalBackdrop.classList.add("hidden");
+    }
+
+    function tutupModalBackdrop(e) {
+      if (e.target === modalBackdrop) {
+        tutupModal();
+      }
+    }
+
+    // Kontrol tombol musik di pojok kanan bawah
+    let audioAktif = false;
+    function toggleAudio() {
+      audioAktif = !audioAktif;
+      document.getElementById("btn-audio-toggle").textContent = audioAktif ? "❚❚" : "▶";
+    }
+
+    function ubahVolume(nilai) {
+      // Bisa dihubungkan ke elemen <audio> jika sudah ada file MP3 musik latar
+      void nilai;
+    }
+  </script>
+</body>
+</html>
